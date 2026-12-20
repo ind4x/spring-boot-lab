@@ -1,104 +1,37 @@
-# Digital banking platform
+# Digital Banking System
 
-This high-performance, full-stack financial system features a Spring Boot
-backend and an Angular frontend. The platform implements secure transaction
-management, role-based access control, and automated account processing.
+Full-stack banking platform built with a Spring Boot `3.4.1` JWT/OAuth2 REST API (plus a Telegram/OpenAI assistant) and an Angular `21` SPA with Chart.js dashboards.
 
-## System architecture
+## Components
 
-The platform follows a decoupled multi-tier architecture designed for
-scalability and security.
+- [`backend/`](./backend): Spring Boot `3.4.1` (Java 17) API running on port `8085` with MySQL (`BANK`), Spring Security OAuth2 Resource Server (JWT), single-table account inheritance (`CurrentAccount` / `SavingAccount`), transactional operations, and Telegram + OpenAI integration. See [`backend/README.md`](./backend/README.md).
+- [`frontend/`](./frontend): Angular `21` (TypeScript `5.9`, Bootstrap `5.3`, Chart.js `4.5`) client running on port `4200` with JWT bearer interceptor, route guards, KPI dashboard, and CRUD workflows. See [`frontend/README.md`](./frontend/README.md).
+- [`screenshots/`](./screenshots): UI captures covering login, home dashboard, customer management, account creation, and transfers.
 
-- **Presentation tier:** Angular single-page application (SPA).
-- **Application tier:** Spring Boot RESTful API with stateless authentication.
-- **Data tier:** Relational persistence using MySQL and Spring Data JPA.
+## Core Capabilities
 
-## Technical stack
+- **Stateless Auth and RBAC:** JWT authentication with `USER` and `ADMIN` roles enforced on both backend endpoints and Angular route guards.
+- **Customer & Account Management:** Customer CRUD and search; current accounts (overdraft limit) and savings accounts (interest rate) linked to customer profiles.
+- **Banking Operations:** Transactional debits, credits, account-to-account transfers, and paginated operation histories.
+- **AI Telegram Assistant:** Natural-language inquiries and transfer commands via `YssBankBot` backed by OpenAI `gpt-3.5-turbo`.
 
-### Backend
+## Running Locally
 
-- **Engine:** Java 17 and Spring Boot 3
-- **Security:** Spring Security, JWT (stateless authentication), and OAuth2
-  resource server
-- **Persistence:** Spring Data JPA, Hibernate, and MySQL
-- **Build tool:** Maven
+### 1. Backend (`http://localhost:8085`)
 
-### Frontend
+Requires Java 17, Maven, and MySQL. Review [`backend/src/main/resources/application.properties`](./backend/src/main/resources/application.properties) (defaults to `jdbc:mysql://localhost:3306/BANK?createDatabaseIfNotExist=true`) and set `OPENAI_API_KEY` and `TELEGRAM_BOT_TOKEN` in your environment if using the bot:
 
-- **Framework:** Angular 17+
-- **Styling:** Bootstrap 5 and SCSS
-- **Logic:** TypeScript and RxJS
-- **Icons:** Bootstrap Icons
+```bash
+cd backend
+./mvnw spring-boot:run
+```
 
-## System features
+### 2. Frontend (`http://localhost:4200`)
 
-### 1. Security and identity management
+Requires Node.js and `npm`:
 
-- Stateless authentication using JSON Web Tokens (JWT).
-- Role-based access control (RBAC) with ADMIN and USER permissions.
-- Secure password hashing and endpoint protection via Spring Security.
-
-### 2. Financial modeling
-
-- **Current accounts:** Management of overdraft limits for daily operations.
-- **Savings accounts:** Automated interest rate calculation and application.
-- **Account relationships:** Linking multiple accounts to unique customer
-  profiles.
-
-### 3. Banking operations
-
-- **Debit and credit:** Real-time balance updates for cash withdrawals and
-  deposits.
-- **Transfers:** Atomic account-to-account money movement.
-- **Transaction integrity:** Leveraging Spring transaction management to
-  ensure data consistency during complex operations.
-
-### 4. Data management
-
-- Paginated transaction history for high-performance data retrieval.
-- Dynamic customer search and management through CRUD operations.
-- Responsive dashboards for real-time account oversight.
-
-## Project structure
-
-- `backend/`: Spring Boot application source code.
-- `frontend/`: Angular application source code.
-- `screenshots/`: UI/UX documentation.
-
-## Deployment and setup
-
-### Prerequisites
-
-- Java 17 (OpenJDK)
-- Maven 3.8+
-- Node.js 18+ and Angular CLI
-- MySQL server
-
-### 1. Backend initialization
-
-1. Create the database: `CREATE DATABASE digital_banking_db;`
-2. Configure credentials in `backend/src/main/resources/application.properties`.
-3. Run the server:
-   ```bash
-   cd backend
-   mvn spring-boot:run
-   ```
-
-### 2. Frontend initialization
-
-1. Install dependencies:
-   ```bash
-   cd frontend
-   npm install
-   ```
-2. Start the application:
-   ```bash
-   ng serve
-   ```
-
----
-
-## Author
-
-- **Author:** Youssef Fellah ([ind4x_](https://github.com/ind4x))
-- **Institution:** Mundiapolis University, Engineering Cycle
+```bash
+cd frontend
+npm install
+ng serve
+```

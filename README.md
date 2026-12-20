@@ -1,16 +1,8 @@
-# Spring Boot & Enterprise Java Lab
+# spring-boot-lab
 
-This repository hosts practical implementations, software architecture patterns,
-and full-stack enterprise systems developed for the Spring Boot and Java
-Enterprise curriculum at Mundiapolis University.
+Course work for the Spring Boot and Java Enterprise module at Mundiapolis University: six Maven-based labs that go from Inversion of Control to a decoupled Angular and Spring Boot application, plus a digital banking capstone with OAuth2/JWT security.
 
----
-
-## Laboratory & Project Overview
-
-The curriculum progresses from core Inversion of Control principles through
-Spring Data JPA persistence, security, server-side MVC, and decoupled
-full-stack Angular and Spring Boot applications.
+## Curriculum path
 
 | Stage | Module | Core Methodology | Primary Deliverables | Reference |
 | :--- | :--- | :--- | :--- | :--- |
@@ -22,103 +14,55 @@ full-stack Angular and Spring Boot applications.
 | **06. Full-Stack** | **[06-angular-spring-fullstack](./labs/06-angular-spring-fullstack)** | Decoupled Spring Boot 3 REST API and Angular SPA, HttpClient, CORS | Product catalog management | [Lab](./labs/06-angular-spring-fullstack/README.md) |
 | **Project** | **[digital-banking-system](./projects/digital-banking-system)** | Enterprise banking platform, OAuth2/JWT security, financial ledgers, Angular UI | Full-stack digital bank | [Project](./projects/digital-banking-system/README.md) |
 
----
-
-## Repository Structure
-
-All standalone laboratory exercises are organized sequentially under `labs/`,
-while the capstone full-stack application resides under `projects/`.
+## Directory map
 
 ```text
-spring-boot-lab/
-├── labs/
-│   ├── 01-java-ioc-di/                      # Core IoC/DI patterns with reflection and Spring
-│   ├── 02-spring-data-jpa/                  # Spring Data JPA, Hibernate ORM, and JPQL queries
-│   ├── 03-spring-jpa-hospital-management/   # Relational healthcare domain model and REST layer
-│   ├── 04-spring-security-auth/             # User-role authentication and RBAC persistence
-│   ├── 05-spring-web-mvc/                   # Thymeleaf MVC with Spring Security and JPA
-│   └── 06-angular-spring-fullstack/         # Decoupled Angular frontend and Spring Boot REST API
-├── projects/
-│   └── digital-banking-system/              # Full-stack digital banking platform (backend + frontend)
-├── .gitignore
-├── LICENSE
-└── README.md
+labs/01-java-ioc-di/                      reflection, XML and annotation wiring (org.yss.*)
+labs/02-spring-data-jpa/                  Product entity, repository, REST service
+labs/03-spring-jpa-hospital-management/
+labs/04-spring-security-auth/
+labs/05-spring-web-mvc/
+labs/06-angular-spring-fullstack/
+projects/digital-banking-system/          backend + frontend
 ```
 
----
+## Build and run
 
-## General Running Instructions
-
-Each module is self-contained with its own Maven configuration and, for
-full-stack modules, a separate Angular frontend workspace.
-
-### Prerequisites
-
-- **Java Development Kit:** JDK 17 or higher (JDK 25 for modules configured with Java 25 in `pom.xml`)
-- **Build Tool:** Apache Maven 3.8+ or the bundled Maven wrapper (`./mvnw`)
-- **Node.js & npm:** Node.js 20+ (for full-stack Angular modules)
-- **Database:** In-memory H2 or MySQL 8.0
-
-### Setup and Environment
-
-1. **Clone the repository:**
-   ```bash
-   git clone git@github.com:ind4x/spring-boot-lab.git
-   cd spring-boot-lab
-   ```
-
-### Executing Backend Modules
-
-Navigate into a Spring Boot lab directory and launch the application with the
-bundled Maven wrapper:
+Requires JDK 17+ (some modules declare a newer Java version in their `pom.xml`), Maven 3.8+ or the bundled `./mvnw`, and Node.js 20+ for the Angular modules. Persistence uses in-memory H2 or MySQL 8.0 depending on the module.
 
 ```bash
-cd labs/02-spring-data-jpa
+git clone git@github.com:ind4x/spring-boot-lab.git
+cd spring-boot-lab/labs/02-spring-data-jpa
 ./mvnw spring-boot:run
 ```
 
-Access the H2 database console (when enabled in `application.properties`) at
-`http://localhost:8080/h2-console`.
+When the H2 console is enabled in a module's `application.properties`, it is served at `http://localhost:8080/h2-console`.
 
-### Executing Full-Stack Modules
+Full-stack modules, for example the banking capstone:
 
-For modules with an Angular frontend, for example
-`projects/digital-banking-system`:
+```bash
+cd projects/digital-banking-system/backend
+./mvnw spring-boot:run
 
-1. **Launch the Spring Boot backend:**
-   ```bash
-   cd projects/digital-banking-system/backend
-   ./mvnw spring-boot:run
-   ```
-2. **Launch the Angular frontend:**
-   ```bash
-   cd projects/digital-banking-system/frontend
-   npm install
-   npm start
-   ```
-   Open `http://localhost:4200` in your web browser.
+cd projects/digital-banking-system/frontend
+npm install
+npm start
+```
 
----
+The frontend opens at `http://localhost:4200`.
 
-## Technology Stack
+## Frameworks used
 
-The repository combines Java enterprise backend frameworks with modern frontend
-tooling and relational persistence.
-
-- **Backend:** Java 17+, Spring Boot 3.x, Spring Data JPA, Spring Security, Spring OAuth2 Resource Server, Hibernate, Thymeleaf
-- **Frontend:** Angular 21, TypeScript, HTML5/CSS3, Bootstrap 5
-- **Persistence & Databases:** H2 In-Memory Database, MySQL
-- **Build & Dependency Management:** Apache Maven (`pom.xml`), npm (`package.json`)
-
----
+Spring Boot 3.x, Spring Data JPA, Hibernate, Spring Security, Spring OAuth2 Resource Server, Thymeleaf, Angular 21, TypeScript, Bootstrap 5, H2, MySQL, Maven, npm.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
+MIT. See [LICENSE](LICENSE). Modules 01 to 03 also ship their own copy.
 
 ## Author
 
-- **Author:** Youssef Fellah ([ind4x_](https://github.com/ind4x))
-- **Institution:** Mundiapolis University, Engineering Cycle
+Youssef Fellah - https://github.com/ind4x
+
+## Collaborators
+
+None. This is a solo repository. Issues and pull requests are welcome.
